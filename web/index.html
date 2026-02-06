@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>UAC Opus 1</title>
+  <link rel="stylesheet" href="/app.css"/>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">UAC</div>
+    <div class="sub">Opus 1 • early alpha</div>
+  </div>
+  <div class="actions">
+    <button id="btnDiscover" class="btn ghost">Connect & Discover</button>
+    <button id="btnSavePreset" class="btn">Save preset</button>
+    <select id="presetSelect" class="select">
+      <option value="">Load preset…</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="row">
+      <select id="method" class="select method">
+        <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option>
+      </select>
+      <input id="url" class="input url" placeholder="https://api.openai.com/v1/models" />
+      <button id="btnSend" class="btn primary">Send</button>
+    </div>
+
+    <div class="grid2">
+      <div class="pane">
+        <div class="paneTitle">Auth</div>
+        <div class="authRow">
+          <select id="authMode" class="select">
+            <option value="none">None</option>
+            <option value="bearer">Bearer token</option>
+            <option value="header">Custom header</option>
+          </select>
+          <input id="authKey" class="input" placeholder="Header name (X-API-Key)" />
+        </div>
+        <input id="authValue" class="input" placeholder="Token / value" />
+        <div class="hint">Tips: tokens lagres ikke automatisk. Du bestemmer hva presets inneholder.</div>
+      </div>
+
+      <div class="pane">
+        <div class="paneTitle">Headers</div>
+        <div id="headers" class="kv"></div>
+        <button id="btnAddHeader" class="btn ghost small">+ Header</button>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="paneTitle">Body</div>
+      <textarea id="body" class="textarea" placeholder='{"hello":"world"}'></textarea>
+      <div class="hint">Body sendes kun for metoder som ikke er GET/HEAD.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row between">
+      <div class="paneTitle">Response</div>
+      <div class="meta" id="respMeta">–</div>
+    </div>
+    <div class="grid2">
+      <div class="pane">
+        <div class="paneTitle">Headers</div>
+        <pre id="respHeaders" class="pre"></pre>
+      </div>
+      <div class="pane">
+        <div class="paneTitle">Body</div>
+        <pre id="respBody" class="pre"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modalCard">
+    <div class="row between">
+      <div class="paneTitle">Connect & Discover</div>
+      <button id="btnClose" class="btn ghost">Close</button>
+    </div>
+    <div class="row">
+      <input id="discoverTarget" class="input url" placeholder="openai.com" value="openai.com"/>
+      <button id="btnStartDiscover" class="btn primary">Start</button>
+      <button id="btnStopDiscover" class="btn danger">Stop</button>
+    </div>
+    <div class="hint">Gir hints (docs/api base/auth/openapi). Klikk chips for å fylle inn.</div>
+    <div id="chips" class="chips"></div>
+    <div class="pane">
+      <div class="paneTitle">Feed</div>
+      <div id="discoverFeed" class="feed"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
