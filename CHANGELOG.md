@@ -1,7 +1,6 @@
 # Changelog
 
-## 0.1.0-alpha (Opus 1)
-- Working request builder UI
-- Go backend proxy (avoids CORS)
-- Presets stored locally (JSON)
-- Connect & Discover via SSE (basic heuristic + openai.com rule)
+## 0.1.0-alpha
+- Go backend proxy + presets + SSE discovery
+- React UI request builder + presets + discover + login storage
+- Desktop + Android + Windows native wrappers scaffolded

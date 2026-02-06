@@ -1,0 +1,25 @@
+<Window x:Class="Stressless.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Stressless" Width="1200" Height="780" Background="#0b0b0c"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="True" Background="#101012" Margin="0,0,0,1">
+            <TextBlock Text="stressless • WPF" Foreground="White" FontWeight="SemiBold" Margin="12,10" />
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,6,10,6">
+                <Button x:Name="BtnReload" Content="Reload" Padding="10,6" Margin="6,0" />
+                <Button x:Name="BtnDevtools" Content="DevTools" Padding="10,6" Margin="6,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="#0b0b0c">
+            <wv2:WebView2 x:Name="Browser" />
+        </Border>
+    </Grid>
+</Window>

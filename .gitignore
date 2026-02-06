@@ -1,18 +1,23 @@
+# Node
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock
+
 # Go
-/bin/
-/dist/
-*.exe
-*.dll
-*.so
-*.dylib
+**/bin/
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
 
-# Data / runtime
-/data/presets.json
+# Runtime data
+apps/server-go/data/presets.json
 
-# Editors
+# IDE
 .vscode/
 .idea/
 .DS_Store
-
-# Logs
-*.log

@@ -1,27 +1,39 @@
-# UAC Opus 1 (early alpha)
+# stressless (alpha)
 
-A **working API client** you can run anywhere with **Go + a browser**.
+Monorepo for **Stressless**: a universal API client with:
+- **Go backend** (proxy + presets + SSE discovery + auth helpers)
+- **React UI** (request builder, presets, discover, login)
+- **Desktop**: Tauri (macOS/Linux/Windows) using the same UI
+- **Windows native**: WinUI 3 + WebView2 wrapper (separate app)
+- **Android**: Capacitor wrapper (WebView) using the same UI
 
-It is intentionally small and hackable:
-- Request builder (method + URL + headers + body)
-- Auth helpers (Bearer + custom header)
-- Send via Go backend (avoids browser CORS pain)
-- Response viewer (status + headers + body + timing)
-- Presets (save/load) stored as JSON on disk (`data/presets.json`)
-- “Connect & Discover” (SSE) for hints (includes `openai.com` rule)
+This is an **early alpha**, but the core API client works.
 
-## Run
+## Quick start (dev)
+### 1) Run backend
 ```bash
-go run ./cmd/uac
-```
-Open: http://127.0.0.1:8080
-
-## Build (optional)
-```bash
-go build ./cmd/uac
-./uac
+cd apps/server-go
+go run ./cmd/server
 ```
 
-## Notes
-- Presets can include headers. **Do not commit** secrets. `.gitignore` excludes `data/presets.json`.
-- This is an alpha. Expect sharp edges and fun noises.
+### 2) Run UI (dev server)
+```bash
+cd packages/ui
+npm install
+npm run dev
+```
+UI will talk to backend at `http://127.0.0.1:8080`.
+
+## Build overview
+- Backend binary: `apps/server-go`
+- Web UI: `packages/ui`
+- Desktop (Tauri): `apps/desktop-tauri`
+- Android (Capacitor): `apps/android-capacitor`
+- Windows native (WinUI3): `apps/windows-native-winui3`
+
+## Security note
+- `apps/server-go/data/presets.json` is **gitignored** by default.
+- In alpha, auth tokens can be used per-request. Avoid committing secrets.
+
+## Repo name
+Target repo: `bspippi1337/stressless`
